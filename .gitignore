@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+data/
+outputs/
+experiments/
+runs/
+*.pt
+*.npz
+*.h5
+*.dcm
+# hand annotations contain report text: do not publish (see README, data licence)
+annotations/

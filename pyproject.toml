@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hedgeometer"
+version = "0.1.0"
+description = "Hedge-o-meter: numeric meaning of radiologists' hedge phrases on IU X-ray"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "pillow", "matplotlib", "pyyaml", "tqdm"]
+# torch / transformers are added at M3-M4 (install torch for your CUDA build separately)
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
