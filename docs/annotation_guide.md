@@ -1,6 +1,6 @@
 # Annotation guide (M2)
 
-Open `annotations/m2_sample.csv` (private file, contains report sentences, never commit it) in Excel or a text editor.
+Open `annotations/m2_sample.csv` (private file, contains report sentences) in Excel or a text editor.
 Each row is one decision of the extractor about one finding group in one sentence. Judge only the **finding
 group named in the `group` column**, not the rest of the sentence. Fill:
 
