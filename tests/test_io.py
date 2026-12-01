@@ -48,3 +48,20 @@ def test_inspect_script_on_synthetic_data(tmp_path):
     assert S["reports_without_findings_and_impression"] == 0
     assert S["starter_hedge_counts"]["possible"]["reports"] == 1
     assert S["uids_with_frontal_pct"] == 66.67
+
+
+def test_peek_script(tmp_path):
+    import subprocess, sys, os
+    from pathlib import Path
+    d = tmp_path / "d"; d.mkdir()
+    pd.DataFrame({"uid": [1, 2], "MeSH": ["Pleural Effusion/small", "normal"], "Problems": ["x", "normal"], "image": ["a", "b"],
+                  "indication": ["x", "y"], "comparison": ["None.", "None."],
+                  "findings": ["Small left pleural effusion. No pneumothorax.", "Possible pneumonia."],
+                  "impression": ["Effusion.", "Normal."]}).to_csv(d / "indiana_reports.csv", index=False)
+    repo = Path(__file__).resolve().parents[1]
+    r = subprocess.run([sys.executable, str(repo / "scripts" / "peek_hedges.py"), "--data", str(d), "--out", str(tmp_path / "o")],
+                       capture_output=True, text=True, cwd=repo, env={**os.environ, "PYTHONPATH": str(repo / "src")})
+    assert r.returncode == 0, r.stderr
+    md = (tmp_path / "o" / "finding_groups.md").read_text()
+    assert "| pleural_effusion | 1 | 1 |" in md and "| pneumothorax | 0 | 1 | 0 | 1 | 0 |" in md
+    assert "<<Possible>>" in (tmp_path / "o" / "hedge_sample.txt").read_text()

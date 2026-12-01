@@ -17,16 +17,10 @@ from pathlib import Path
 
 import numpy as np
 
+from hedgeometer.lexicon import STARTER_HEDGES
 from hedgeometer.io import (TEXT_COLS, count_xxxx, load_projections, load_reports, n_words, sentences,
                             split_mesh, split_term)
 
-STARTER_HEDGES = [
-    "cannot be excluded", "cannot be ruled out", "cannot exclude", "not excluded", "cannot rule out",
-    "possible", "possibly", "probable", "probably", "likely", "suspicious", "suspect", "questionable",
-    "equivocal", "suggest", "suggestive", "concern for", "consistent with", "compatible with", "versus",
-    "differential", "borderline", "uncertain", "may represent", "may be", "might", "could be", "could represent",
-    "cannot be entirely", "not entirely excluded", "if any",
-]
 
 
 def pct(a, b):
@@ -37,7 +31,7 @@ def describe(x):
     x = np.asarray(x, float)
     if x.size == 0:
         return {}
-    q = np.percentile(x, [0, 25, 50, 75, 100])
+    q = [float(v) for v in np.percentile(x, [0, 25, 50, 75, 100])]
     return {"mean": round(float(x.mean()), 2), "min": q[0], "p25": q[1], "median": q[2], "p75": q[3], "max": q[4]}
 
 
