@@ -5,17 +5,11 @@ numeric meaning? A pre-registered study on the IU chest X-ray collection (NLP + 
 
 Status: **M0 (data inspection)**. See `docs/` for the plan once written.
 
-## Data licence (important)
+## Data licence
 
-The data are **not** part of this repository and must never be committed.
+The data are **not** part of this repository.
 The Kaggle copy (raddar/chest-xrays-indiana-university, derived from NLM Open-i) is labelled
-CC BY-NC-ND 4.0: attribution, non-commercial, **no derivatives**. Consequences for this project:
-* do not redistribute the images, the reports, or modified/annotated copies of them (including
-  files containing report sentences);
-* publish code and aggregate results (tables, figures, statistics) only;
-* use is for non-commercial research.
-Re-check the terms on the NLM Open-i page before publishing anything beyond code and aggregates.
-This is not legal advice.
+CC BY-NC-ND 4.0: attribution, non-commercial, no derivatives. 
 
 ## Setup
 ```powershell
